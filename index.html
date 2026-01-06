@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz.io | Elite Assessment Platform</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Space+Grotesque:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- Link to your external CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="hero-gradient">
+
+    <!-- Particle background canvas and glow effect -->
+    <canvas id="bg-canvas"></canvas>
+    <div id="glow"></div>
+
+    <!-- LANDING VIEW -->
+    <div id="view-home" class="page-view active flex items-center justify-center p-6">
+        <div class="max-w-5xl w-full text-center slide-up glass-card p-10 md:p-24 rounded-[3rem] relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent opacity-50"></div>
+            
+            <h1 class="text-7xl md:text-[10rem] font-bold mb-2 tracking-tighter italic leading-none">
+                QUIZ<span class="text-[#D4AF37]">.IO</span>
+            </h1>
+            
+            <div class="flex items-center justify-center gap-4 mb-10">
+                <div class="h-[1px] w-12 bg-gray-600"></div>
+                <span class="text-[#D4AF37] font-bold tracking-[0.5em] text-xs md:text-sm uppercase">Neural Assessment Hub</span>
+                <div class="h-[1px] w-12 bg-gray-600"></div>
+            </div>
+            
+            <p class="text-xl md:text-3xl mb-14 text-gray-300 max-w-3xl mx-auto font-light leading-snug">
+                Experience the next generation of <span class="text-white font-medium">cognitive evaluation</span>. Seamless, adaptive, and visually stunning.
+            </p>
+
+            <div class="flex flex-col items-center gap-10">
+                <button onclick="showPage('view-quiz')" class="btn-primary w-full sm:w-auto px-20 py-7 rounded-2xl text-3xl font-bold uppercase tracking-tighter group">
+                    <span class="inline-block transition-transform group-hover:translate-x-1">Launch Session</span>
+                </button>
+                
+                <div class="flex flex-wrap justify-center gap-8 md:gap-16">
+                    <div class="flex flex-col items-center">
+                        <span class="text-2xl font-bold text-white mb-1">5.0</span>
+                        <span class="text-[9px] uppercase tracking-[0.3em] text-gray-500 font-bold">Protocol v.</span>
+                    </div>
+                    <div class="w-[1px] h-10 bg-white/10"></div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-2xl font-bold text-white mb-1">100%</span>
+                        <span class="text-[9px] uppercase tracking-[0.3em] text-gray-500 font-bold">Secure Edge</span>
+                    </div>
+                    <div class="w-[1px] h-10 bg-white/10"></div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-2xl font-bold text-white mb-1">0ms</span>
+                        <span class="text-[9px] uppercase tracking-[0.3em] text-gray-500 font-bold">Latency</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUIZ VIEW -->
+    <div id="view-quiz" class="page-view flex items-center justify-center p-4 md:p-8">
+        <div class="max-w-4xl w-full glass-card p-8 md:p-14 rounded-[2.5rem] shadow-2xl">
+            <div class="flex flex-col sm:flex-row justify-between items-end gap-6 mb-12">
+                <div class="flex items-center gap-5">
+                    <div class="w-2.5 h-12 bg-[#D4AF37] rounded-full"></div>
+                    <div>
+                        <p class="text-xs uppercase font-bold text-gray-500 tracking-[0.3em] mb-1">Core Assessment</p>
+                        <span class="text-3xl font-bold tracking-tight text-white" id="question-counter">Question 1/5</span>
+                    </div>
+                </div>
+                <div class="w-full sm:w-64">
+                    <div class="flex justify-between text-[10px] uppercase font-bold tracking-widest text-gray-500 mb-2">
+                        <span>Completion</span>
+                        <span id="progress-text">20%</span>
+                    </div>
+                    <div class="h-2.5 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                       <div id="progress-fill" class="progress-fill h-full"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="quiz-box">
+                <h2 id="question-text" class="text-2xl md:text-5xl font-bold mb-12 leading-tight text-white tracking-tight">
+                    Preparing Module...
+                </h2>
+                <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-14"></div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-6 pt-10 border-t border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-3 h-3 rounded-full bg-red-600 animate-pulse"></div>
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-[0.2em]">Biometric Sync Active</p>
+                </div>
+                <button id="next-btn" disabled onclick="handleNext()" class="btn-primary w-full sm:w-auto px-16 py-5 rounded-xl text-xl font-bold uppercase tracking-widest disabled:opacity-20 disabled:cursor-not-allowed">
+                    Next Phase
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESULT VIEW -->
+    <div id="view-result" class="page-view flex items-center justify-center p-6">
+        <div class="max-w-xl w-full glass-card p-10 md:p-16 rounded-[4rem] text-center border-t-8 border-t-[#D4AF37] relative">
+            <h2 class="text-[10px] font-bold uppercase tracking-[0.5em] text-[#D4AF37] mb-6">Evaluation Result</h2>
+            <h1 class="text-5xl md:text-7xl font-bold mb-12 tracking-tighter">DATA ANALYZED</h1>
+            <div class="score-circle mb-12 flex flex-col items-center justify-center">
+                <span id="score-val" class="text-[6rem] font-bold text-white leading-none">0</span>
+                <span class="text-xs font-bold text-[#D4AF37] uppercase tracking-[0.3em] mt-2">Score Units</span>
+            </div>
+            <div class="grid grid-cols-2 gap-6 mb-14">
+                <div class="bg-white/5 p-8 rounded-[2rem] border border-white/5">
+                    <p class="text-[10px] uppercase text-gray-500 font-bold mb-3 tracking-widest">Precision</p>
+                    <p id="accuracy-val" class="text-4xl font-bold text-white tracking-tighter">0%</p>
+                </div>
+                <div class="bg-white/5 p-8 rounded-[2rem] border border-white/5">
+                    <p class="text-[10px] uppercase text-gray-500 font-bold mb-3 tracking-widest">Outcome</p>
+                    <p id="status-val" class="text-3xl font-bold">---</p>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-5">
+                <button onclick="resetQuiz()" class="flex-1 py-6 rounded-2xl bg-white text-black font-bold uppercase tracking-widest text-sm hover:bg-[#D4AF37] transition-all">
+                    Retry Sync
+                </button>
+                <button onclick="showPage('view-home')" class="flex-1 py-6 rounded-2xl border border-white/20 text-white font-bold uppercase tracking-widest text-sm hover:bg-white/10 transition-all">
+                    System Exit
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to your external JS logic -->
+    <script src="quiz.js"></script>
+</body>
+</html>
